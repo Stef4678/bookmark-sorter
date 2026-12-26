@@ -1,219 +1,225 @@
 # Bookmark Sorter for YouTube
 
-**Română** · [English](README.en.md)
+[Română](README.ro.md) · **English**
 
-Plugin pentru **Eagle** ([eagle.cool](https://eagle.cool)) care scanează
-elementele salvate în bibliotecă (clipuri video / bookmark-uri URL) de pe
-YouTube și le sortează automat în foldere grupate după numele canalului:
+An **Eagle** ([eagle.cool](https://eagle.cool)) plugin that scans the items
+saved in your library (video clips / URL bookmarks) from YouTube and
+automatically sorts them into folders grouped by channel name:
 
 ```
-Biblioteca Eagle
+Eagle library
 └── YouTube
-    ├── Nume Canal 1
+    ├── Channel Name 1
     │   ├── clip...
     │   └── clip...
-    ├── Nume Canal 2
+    ├── Channel Name 2
     │   └── clip...
-        ├── Unavailable / Indisponibile  ← clipuri private/șterse (opțional, după limbă; dacă există deja un folder cu unul dintre nume, e refolosit)
+    └── Unavailable / Indisponibile  ← private/deleted clips (optional, follows the interface language; an existing folder under either name is reused)
 ```
 
-Numele canalului este obținut gratuit, **fără API key**, din endpoint-ul
-public YouTube oEmbed (`author_name`). Opțional, pluginul adaugă și numele
-canalului ca **tag** pe element.
+The channel name is obtained for free, **with no API key**, from the public
+YouTube oEmbed endpoint (`author_name`). Optionally, the plugin also adds
+the channel name as a **tag** on the item.
 
-## Structura pluginului
+The interface is available in **English (default)** and **Romanian** —
+pick the language in Settings; the choice persists between sessions.
+
+## Plugin structure
 
 ```
-Eagle-item-categorizer/          ← folderul pe care îl imporțial în Eagle
-├── manifest.json                ← manifestul pluginului Eagle
-├── logo.png                     ← logo (256×256, generat)
-├── index.html                   ← fereastra pluginului (UI)
+Eagle-item-categorizer/          ← the folder you import into Eagle
+├── manifest.json                ← the Eagle plugin manifest
+├── logo.png                     ← logo (256×256, generated)
+├── index.html                   ← the plugin window (UI)
 ├── css/
-│   └── style.css                ← stiluri (adaptate temei Eagle)
+│   └── style.css                ← styles (adapted to the Eagle theme)
 ├── js/
-│   └── app.js                   ← logica: eagle.item / eagle.folder / oEmbed
+│   └── app.js                   ← logic: eagle.item / eagle.folder / oEmbed
 ├── tools/
-│   ├── generate_logo.py         ← regenerează logo.png (necesită Pillow)
-│   └── test_eagle_mock.js       ← teste cu mock al API-ului Eagle (Node)
-├── README.md                    ← documentația în română (acest fișier)
-└── README.en.md                 ← documentație în engleză
+│   ├── generate_logo.py         ← regenerates logo.png (requires Pillow)
+│   └── test_eagle_mock.js       ← tests with a mock of the Eagle API (Node)
+├── README.ro.md                 ← Romanian documentation
+└── README.md                    ← this file (English documentation)
 ```
 
-## Instalare în Eagle (Developer → Import Local Plugin)
+## Installation in Eagle (Developer → Import Local Plugin)
 
-1. Deschide aplicația **Eagle**.
-2. Mergi la meniul **Developer** (sus) → **Import Local Plugin...**
-   (în unele versiuni: `Plugins → Developer → Import Local Plugin`).
-3. Selectează folderul **`Eagle-item-categorizer`** (cel care conține
-   `manifest.json`) și confirmă importul.
-4. Pluginul **„Bookmark Sorter for YouTube”** apare în lista de pluginuri.
-   Pornește-l din meniu (sau fixează-l pentru acces rapid: click pe numele
-   pluginului → îl adaugă la bara de pluginuri).
+1. Open the **Eagle** application.
+2. Go to the **Developer** menu (top) → **Import Local Plugin...**
+   (in some versions: `Plugins → Developer → Import Local Plugin`).
+3. Select the **`Eagle-item-categorizer`** folder (the one containing
+   `manifest.json`) and confirm the import.
+4. The **“Bookmark Sorter for YouTube”** plugin appears in the plugin list.
+   Start it from the menu (or pin it for quick access: click the plugin
+   name → it adds itself to the plugins bar).
 
-> Dacă l-ai importat deja o dată sub alt nume/folder și îl reimporti, Eagle
-> îl actualizează păstrând același `id` din manifest
-> (`youtube.bookmark.sorter`). Atenție: schimbarea `id`-ului față de
-> versiunile vechi (`eagle.youtube.bookmark.sorter`) face ca Eagle să vadă
-> pluginul ca unul nou — dezinstalează mai întâi versiunea veche, apoi
-> importă folderul din nou.
+> If you previously imported it under a different name/folder and reimport
+> it, Eagle updates it keeping the same manifest `id`
+> (`youtube.bookmark.sorter`). Note: changing the `id` from the old
+> versions (`eagle.youtube.bookmark.sorter`) makes Eagle see the plugin as
+> a new one — uninstall the old version first, then import the folder again.
 
-## Folosire
+## Usage
 
-### Sortare manuală
+### Manual sorting
 
-Apasă butonul **„Sortează toate link-urile YouTube acum”**. Pluginul
-scanează toate elementele bibliotecii, mută clipurile YouTube în
-`YouTube / <Nume Canal>` și afișează progresul („Se procesează 12/45…”) +
-raportul final (mutate, foldere noi, indisponibile, deja sortate, erori).
+Press the **“Sort all YouTube links now”** button. The plugin scans every
+library item, moves YouTube clips into `YouTube / <Channel Name>` and shows
+progress (“Processing 12/45…”) plus the final report (moved, new folders,
+unavailable, already sorted, errors).
 
-### Sortare automată
+### Automatic sorting
 
-Activează comutatorul **„Sortare automată”** (implicit activ). Eagle nu
-expune un eveniment „element adăugat”, așa că pluginul verifică biblioteca:
+Enable the **“Automatic sorting”** toggle (on by default). Eagle does not
+expose an “item added” event, so the plugin checks the library:
 
-- la fiecare schimbare semnalată de Eagle (`eagle.onLibraryChanged`),
-  cu debounce de 3 s (când importi multe elemente odată, nu sortează de
-  zeci de ori);
-- plus o verificare periodică de siguranță la 60 s, **doar cât timp
-  fereastra pluginului este deschisă și toggle-ul este ON**.
+- on every change reported by Eagle (`eagle.onLibraryChanged`), debounced
+  by 3 s (when you import many items at once, it does not sort dozens of
+  times);
+- plus a safety check every 60 s, **only while the plugin window is open
+  and the toggle is ON**.
 
-**Important:** modul automat sortează **doar elementele noi** (baseline
-persistent între sesiuni). Nu reprocesează stocul vechi la pornire — pentru
-stoc folosești butonul manual. În timpul unei sortări, butonul
-**„Oprește sortarea”** oprește procesul după elementul curent.
+**Important:** auto mode sorts **new items only** (persistent baseline
+between sessions). It does not reprocess the old stock on startup — for
+the stock you use the manual button. During a sort, the **“Stop sorting”**
+button stops the process after the current item.
 
-### Dacă pluginul „nu pornește” / pare înțepenit
+### If the plugin “does not start” / looks frozen
 
-Pluginul respectă ciclul de viață oficial Eagle: interfața pornește fără
-apeluri API, apoi API-ul este folosit **numai după evenimentul
-`plugin-create`**. Eagle refuză orice apel `eagle.item`/`eagle.folder`
-înainte de el („This method can only be used after the `plugin-create`
-event is triggered”) — pluginul blochează preventiv astfel de apeluri și
-le arată în jurnal. Ordinea corectă a liniilor:
+The plugin follows the official Eagle lifecycle: the interface starts with
+no API calls, then the API is used **only after the `plugin-create`
+event**. Eagle refuses any `eagle.item`/`eagle.folder` call before it
+(“This method can only be used after the `plugin-create` event is
+triggered”) — the plugin blocks such calls on purpose and shows them in
+the log. The correct order of log lines is:
 
-1. `Fereastra s-a deschis...` (din `index.html`)
-2. `Diagnostic index.html OK — fereastra a încărcat pagina. Verific js/app.js…`
-3. `Interfața a pornit. Aștept evenimentul Eagle plugin-create…`
-4. `Boot JS executat. Înregistrez handlerii Eagle (fără apeluri API încă)…`
-5. `Handler înregistrat: eagle.onPluginCreate.`
-6. `Handler înregistrat: eagle.onPluginRun.`
-7. `Eveniment plugin-create primit (...). API-ul Eagle este disponibil.`
-8. `Plugin pornit (plugin-create). Biblioteca este pregătită pentru sortare.`
-9. `Abonat la eagle.onLibraryChanged.`
-10. `Mod automat pregătit (...): N elemente cunoscute...`
+1. `The window has opened...` (from `index.html`)
+2. `Diagnostic index.html OK — the window loaded the page. Checking js/app.js…`
+3. `Interface started. Waiting for the Eagle plugin-create event…`
+4. `Boot JS executed. Registering Eagle handlers (no API calls yet)…`
+5. `Handler registered: eagle.onPluginCreate.`
+6. `Handler registered: eagle.onPluginRun.`
+7. `plugin-create event received (...). The Eagle API is available.`
+8. `Plugin started (plugin-create). The library is ready for sorting.`
+9. `Subscribed to eagle.onLibraryChanged.`
+10. `Automatic mode ready (...): N known items...`
 
-Dacă lipsește linia 2→3, `js/app.js` nu s-a executat (cache/procese vechi).
-Dacă apare `ALERTĂ: js/app.js nu a pornit...`, la fel. Dacă jurnalul se
-oprește la „Încă aștept evenimentul plugin-create...”, Eagle nu a declanșat
-încă evenimentul pe acea fereastră — închide și redeschide pluginul după o
-repornire completă. În ambele cazuri:
+If line 2→3 is missing, `js/app.js` did not run (cache/stale processes).
+If you see `WARNING: js/app.js did not start...`, same thing. If the log
+stops at “Still waiting for the plugin-create event...”, Eagle has not yet
+fired the event on that window — close and reopen the plugin after a full
+restart. In both cases:
 
-1. **Repornește complet Eagle:** închide fereastra și iconița din tray
-   (click dreapta pe iconița Eagle din colțul dreapta-jos → Quit/Exit),
-   apoi redeschide-l. Eagle păstrează procese în fundal care pot ține
-   pluginul vechi în memorie.
-2. **Reimportă folderul** (`Developer → Import Local Plugin...` →
-   `Eagle-item-categorizer`). Dacă există o versiune veche instalată,
-   scoate-o mai întâi (Remove) și importă din nou — verifică să arate
-   versiunea **1.0.8**. (Manifestul urmează schema oficială curentă:
-   `"platform": "all"`, `"arch": "all"`, fereastra declarată în `"main"` —
-   vezi https://developer.eagle.cool/plugin-api/tutorial/manifest)
-3. Dacă jurnalul se oprește înainte de `Plugin pornit...`, deschide
-   **DevTools cu tasta F12** (fereastra pluginului trebuie să fie deschisă
-   și să aibă focalizarea — click în ea mai întâi). Conform documentației
-   oficiale (https://developer.eagle.cool/plugin-api/get-started/debugging):
-   „After opening the plugin, press the F12 key to open the DevTools".
-   În DevTools intră pe tab-ul **Console** și trimite eroarea afișată +
-   liniile de jurnal.
+1. **Fully restart Eagle:** close the window and the tray icon (right-click
+   the Eagle icon in the bottom-right corner → Quit/Exit), then reopen it.
+   Eagle keeps background processes that can hold the old plugin in memory.
+2. **Reimport the folder** (`Developer → Import Local Plugin...` →
+   `Eagle-item-categorizer`). If an old version is installed, remove it
+   first (Remove) and import again — verify it shows version **1.0.8**.
+   (The manifest follows the current official schema: `"platform": "all"`,
+   `"arch": "all"`, the window declared in `"main"` — see
+   https://developer.eagle.cool/plugin-api/tutorial/manifest)
+3. If the log stops before `Plugin started...`, open **DevTools with F12**
+   (the plugin window must be open and focused — click into it first).
+   Per the official documentation
+   (https://developer.eagle.cool/plugin-api/get-started/debugging):
+   “After opening the plugin, press the F12 key to open the DevTools".
+   In DevTools, go to the **Console** tab and send the displayed error +
+   the log lines.
 
-Elementele YouTube salvate recent (ex: prin extensia de browser Eagle) sunt
-astfel mutate automat în folderul canalului, fără intervenție.
+YouTube items saved recently (e.g. via the Eagle browser extension) are
+thus moved automatically into the channel folder, with no intervention.
 
-### Comutatoare
+### Toggles
 
-- **Limba / Language** (implicit **English**): selector în setări — English sau Română. Toate textele din interfață și jurnal se schimbă instant, fără repornire; alegerea se păstrează (localStorage).
+- **Language** (default **English**): selector in Settings — English or
+  Română. All interface and log texts switch instantly, with no restart;
+  the choice persists (localStorage).
 
-- **„Clipuri indisponibile → «Indisponibile»”** (implicit activ): clipurile
-  private/șterse (oEmbed răspunde 401/403/404) merg în
-  `YouTube / Indisponibile`. Dezactivat = rămân neatinse.
-- **„Adaugă numele canalului ca tag”** (implicit activ): pe lângă folder,
-  elementul primește tag-ul cu numele canalului (ex: `Rick Astley`).
+- **“Unavailable clips → ‘Unavailable’”** (on by default): private/deleted
+  clips (oEmbed answers 401/403/404) go to
+  `YouTube / Unavailable` (or `Indisponibile` in Romanian; an existing
+  folder under either name is reused). Disabled = they stay untouched.
+- **“Add channel name as tag”** (on by default): in addition to the
+  folder, the item gets the channel-name tag (e.g. `Rick Astley`).
 
-Setările se păstrează între sesiuni (localStorage, per fereastră de plugin).
+Settings persist between sessions (localStorage, per plugin window).
 
-## Cum funcționează
+## How it works
 
-1. **Recunoaștere URL** (`item.url`): `youtube.com` (watch, Shorts, Live,
-   Embed), `m.youtube.com`, `music.youtube.com`, `youtube-nocookie.com` și
-   `youtu.be/<id>`.
-2. **Shortlink-uri** `bit.ly`, `tinyurl.com`, `t.co`: pluginul urmează
-   redirect-urile HTTP (`fetch` cu `redirect: 'follow'`, timeout 10 s) până
-   la URL-ul final și extrage ID-ul video de acolo.
-3. **Numele canalului:** `GET https://www.youtube.com/oembed?url=<watch>?v=<id>&format=json`
-   → `author_name`, curățat de caracterele invalide în nume de foldere
-   (`\ / : * ? " < > |`), spații multiple și reziduuri, trunchiat la 80
-   caractere.
-4. **Foldere** (`eagle.folder`): caută „YouTube” în rădăcină
-   (`eagle.folder.getAll()`), îl creează dacă lipsește
-   (`eagle.folder.create()`), apoi subfolderul canalului
-   (`eagle.folder.createSubfolder()`). Cache + deduplicare la apeluri
-   concurente = **zero foldere duplicate**.
-5. **Mutare** (`eagle.item`): setează `item.folders = [folderId]` (și
-   `item.tags` dacă e activat), apoi `await item.save()`.
+1. **URL recognition** (`item.url`): `youtube.com` (watch, Shorts, Live,
+   Embed), `m.youtube.com`, `music.youtube.com`, `youtube-nocookie.com`
+   and `youtu.be/<id>`.
+2. **Shortlinks** `bit.ly`, `tinyurl.com`, `t.co`: the plugin follows the
+   HTTP redirects (`fetch` with `redirect: 'follow'`, 10 s timeout) to the
+   final URL and extracts the video ID from there.
+3. **Channel name:** `GET https://www.youtube.com/oembed?url=<watch>?v=<id>&format=json`
+   → `author_name`, cleaned of characters invalid in folder names
+   (`\ / : * ? " < > |`), multiple spaces and residue, truncated to 80
+   characters.
+4. **Folders** (`eagle.folder`): looks for “YouTube” at the root
+   (`eagle.folder.getAll()`), creates it if missing
+   (`eagle.folder.create()`), then the channel subfolder
+   (`eagle.folder.createSubfolder()`). Cache + deduplication of concurrent
+   calls = **zero duplicate folders**.
+5. **Move** (`eagle.item`): sets `item.folders = [folderId]` (and
+   `item.tags` if enabled), then `await item.save()`.
 
-## Siguranță și performanță
+## Safety and performance
 
-- Elementele deja aflate într-un subfolder din „YouTube” sunt sărite la
-  sortare — rularea butonului de două ori nu reprocesează nimic.
-- Același `videoId` e interogat o singură dată per sesiune (cache).
-- Pauză de 300 ms între cereri; la HTTP 429 (rate limit) reîncearcă o dată
-  după 2 s. Erorile trecătoare (rețea, 5xx) lasă elementul neatins.
-- Mutarea înlocuiește lista de foldere a elementului cu folderul canalului
-  (`item.folders = [id]`); dacă vrei să PĂSTREZI și folderele anterioare,
-  schimbă `[id]` în `[...new Set([...(item.folders || []), id])]` în
-  `processItem` din `js/app.js`.
+- Items already inside a “YouTube” subfolder are skipped when sorting —
+  running the button twice reprocesses nothing.
+- The same `videoId` is queried only once per session (cache).
+- 300 ms pause between requests; on HTTP 429 (rate limit) it retries once
+  after 2 s. Transient errors (network, 5xx) leave the item untouched.
+- Moving replaces the item’s folder list with the channel folder
+  (`item.folders = [id]`); if you want to ALSO keep the previous folders,
+  change `[id]` to `[...new Set([...(item.folders || []), id])]` in
+  `processItem` in `js/app.js`.
 
-## Testare
+## Testing
 
-1. **Test rapid cu mock (Node):** simulează API-ul Eagle și rulează
-   sortarea completă fără aplicația Eagle:
+1. **Quick test with the mock (Node):** simulates the Eagle API and runs
+   the full sort without the Eagle application:
 
    ```powershell
    node tools/test_eagle_mock.js
    ```
 
-2. **Test în Eagle:** salvează câteva bookmark-uri YouTube în bibliotecă
-   (Ctrl+Shift+S din browser, sau adaugă manual un element cu URL
-   `https://www.youtube.com/watch?v=...`), deschide pluginul și apasă
-   butonul de sortare. Verifică folderul „YouTube” nou creat și raportul.
-3. **Test automat:** lasă pluginul deschis cu toggle-ul ON, salvează un
-   clip nou din browser — după ~3 s ar trebui să apară mutat în folderul
-   canalului și să vezi linia în jurnalul pluginului.
+2. **Test in Eagle:** save a few YouTube bookmarks into the library
+   (Ctrl+Shift+S from the browser, or manually add an item with URL
+   `https://www.youtube.com/watch?v=...`), open the plugin and press the
+   sort button. Check the newly created “YouTube” folder and the report.
+3. **Automatic test:** leave the plugin open with the toggle ON, save a new
+   clip from the browser — after ~3 s it should appear moved into the
+   channel folder and you should see the line in the plugin log.
 
-### API-uri Eagle folosite
+### Eagle APIs used
 
 `eagle.onPluginCreate`, `eagle.onPluginRun`, `eagle.onLibraryChanged`,
 `eagle.item.get()`, `eagle.folder.getAll()`,
 `eagle.folder.create({ name })`, `eagle.folder.createSubfolder(id, { name })`,
 `item.folders`, `item.tags`, `await item.save()`.
 
-## Regenerarea logo-ului
+## Regenerating the logo
 
 ```powershell
 python tools/generate_logo.py
 ```
 
-(din rădăcina proiectului, necesită `pip install Pillow`.)
+(from the project root; requires `pip install Pillow`.)
 
-## Note / limită cunoscută
+## Notes / known limitations
 
-- Pagini de canal (`/@Nume`) sau playlist-uri fără `v=` sunt ignorate
-  intenționat — sortarea e per-clip.
-- URL-ul elementului nu este rescris; doar folderul/tag-urile se schimbă.
-- `index.html` este fereastra principală a pluginului (declarată în
-  `main.url` din manifest) și folosește variabilele de temă Eagle
-  (`--color-*`) cu fallback-uri neutre pentru dark/light.
+- Channel pages (`/@Name`) or playlists without `v=` are intentionally
+  ignored — sorting is per-clip.
+- The item URL is not rewritten; only the folder/tags change.
+- `index.html` is the plugin’s main window (declared in `main.url` in the
+  manifest) and uses Eagle theme variables (`--color-*`) with neutral
+  fallbacks for dark/light.
+- Documentation: this English file (`README.md`) and the Romanian
+  `README.ro.md` are kept in sync.
 
-## Licență
+## License
 
 [MIT](https://github.com/Stef4678/youtube-bookmark-sorter/blob/main/LICENSE) © 2026 Kerekes Stefan
