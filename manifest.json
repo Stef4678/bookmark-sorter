@@ -1,0 +1,35 @@
+{
+    "id": "youtube.bookmark.sorter",
+    "version": "1.0.8",
+    "platform": "all",
+    "arch": "all",
+    "name": "Bookmark Sorter for YouTube",
+    "logo": "/logo.png",
+    "keywords": [
+        "youtube",
+        "sorter",
+        "organizer",
+        "bookmarks",
+        "folders",
+        "channels"
+    ],
+    "devTools": false,
+    "main": {
+        "url": "index.html",
+        "width": 440,
+        "height": 640,
+        "minWidth": 360,
+        "minHeight": 480,
+        "alwaysOnTop": false,
+        "frame": true,
+        "fullscreenable": true,
+        "maximizable": false,
+        "minimizable": true,
+        "resizable": true,
+        "backgroundColor": "#ffffff",
+        "childWindow": false,
+        "followCursor": false,
+        "multiple": false,
+        "runAfterInstall": false
+    }
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Bookmark Sorter for YouTube</title>
+	<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+	<header class="header">
+		<div class="logo" aria-hidden="true">
+			<svg viewBox="0 0 24 24" width="30" height="30" focusable="false">
+				<rect x="1.5" y="5" width="21" height="14" rx="4" fill="#ff0033"/>
+				<path d="M10 8.8v6.4L15.6 12z" fill="#fff"/>
+			</svg>
+		</div>
+		<div>
+			<h1>Bookmark Sorter for YouTube</h1>
+			<p class="subtitle" data-i18n="subtitle">YouTube / Channel Name — automatic, no API key needed</p>
+		</div>
+	</header>
+
+	<button id="sortBtn" class="primary-btn" type="button">
+		<svg viewBox="0 0 24 24" width="16" height="16" focusable="false" aria-hidden="true">
+			<path fill="currentColor" d="M4 4h16l-6.2 7.2V19l-3.6 2v-9.8L4 4z"/>
+		</svg>
+		<span id="sortBtnLabel">Sort all YouTube links now</span>
+	</button>
+
+	<section id="progressSection" class="progress-section" hidden>
+		<div class="progress-meta">
+			<span id="progressText">Processing 0/0…</span>
+			<span id="progressPct">0%</span>
+		</div>
+		<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+			<div id="progressBar" class="progress-bar"></div>
+		</div>
+		<p id="currentItem" class="current-item" title=""></p>
+		<button id="stopBtn" class="stop-btn" type="button" hidden>Stop sorting</button>
+	</section>
+
+	<section class="settings">
+		<label class="switch-row" for="languageSelect">
+			<span class="switch-text">
+				<span class="switch-title" data-i18n="languageTitle">Language</span>
+				<span class="switch-desc" data-i18n="languageDesc">Interface language (English by default)</span>
+			</span>
+			<select id="languageSelect" class="language-select">
+				<option value="en" selected>English</option>
+				<option value="ro">Română</option>
+			</select>
+		</label>
+
+		<label class="switch-row">
+			<span class="switch-text">
+				<span class="switch-title" data-i18n="autoSortTitle">Automatic sorting</span>
+				<span class="switch-desc" data-i18n="autoSortDesc">Periodically checks for new links and sorts them by itself</span>
+			</span>
+			<span class="switch">
+				<input type="checkbox" id="autoSortToggle" checked />
+				<span class="slider"></span>
+			</span>
+		</label>
+
+		<label class="switch-row">
+			<span class="switch-text">
+				<span class="switch-title" data-i18n="unavailableTitle">Unavailable clips → “Unavailable”</span>
+				<span class="switch-desc" data-i18n="unavailableDesc">If disabled, deleted/private clips are left untouched</span>
+			</span>
+			<span class="switch">
+				<input type="checkbox" id="moveUnavailableToggle" checked />
+				<span class="slider"></span>
+			</span>
+		</label>
+
+		<label class="switch-row">
+			<span class="switch-text">
+				<span class="switch-title" data-i18n="channelTagTitle">Add channel name as tag</span>
+				<span class="switch-desc" data-i18n="channelTagDesc">E.g. the clip gets the “Rick Astley” tag in addition to the folder</span>
+			</span>
+			<span class="switch">
+				<input type="checkbox" id="addChannelTagToggle" checked />
+				<span class="slider"></span>
+			</span>
+		</label>
+	</section>
+
+	<section id="reportSection" class="report" hidden>
+		<h2 data-i18n="reportTitle">Last sorting report</h2>
+		<ul class="report-list">
+			<li><span data-i18n="reportMoved">Items moved</span><strong id="reportMoved">0</strong></li>
+			<li><span data-i18n="reportFolders">New folders created</span><strong id="reportFolders">0</strong></li>
+			<li><span data-i18n="reportUnavailable">Unavailable moved</span><strong id="reportUnavailable">0</strong></li>
+			<li><span data-i18n="reportAlready">Already sorted (untouched)</span><strong id="reportAlready">0</strong></li>
+			<li><span data-i18n="reportErrors">Errors</span><strong id="reportErrors">0</strong></li>
+		</ul>
+		<p id="reportWhen" class="report-when"></p>
+	</section>
+
+	<section class="log-section">
+		<div class="log-header">
+			<h2 data-i18n="logTitle">Log</h2>
+			<button id="clearLogBtn" class="ghost-btn" type="button">Clear</button>
+		</div>
+		<ul id="logList" class="log-list" aria-live="polite">
+			<li>The window has opened. If this message stays alone for more than a few seconds and the button does not respond, fully restart Eagle (close it from the tray), then reopen the plugin.</li>
+		</ul>
+	</section>
+
+	<p id="statusLine" class="status-line" role="status"></p>
+
+	<script>
+		// Load diagnostic: if this message stays and "Boot JS executed" does not
+		// appear below it, js/app.js did NOT load/run in the window
+		// (wrong path, old cache, or a syntax error).
+		(function () {
+			var lang = 'en';
+			try {
+				var saved = JSON.parse(localStorage.getItem('eytbs-settings') || '{}');
+				if (saved && saved.language === 'ro') lang = 'ro';
+			} catch (e) { /* default English */ }
+			var list = document.getElementById('logList');
+			if (!list) return;
+			var li = document.createElement('li');
+			li.textContent = lang === 'ro'
+				? 'Diagnostic index.html OK — fereastra a încărcat pagina. Verific js/app.js…'
+				: 'Diagnostic index.html OK — the window loaded the page. Checking js/app.js…';
+			list.prepend(li);
+			setTimeout(function () {
+				if (!window.__EYTBS_BOOTED__) {
+					var warn = document.createElement('li');
+					warn.textContent = lang === 'ro'
+						? 'ALERTĂ: js/app.js nu a pornit (niciun „Boot JS executat"). Repornește complet Eagle și reimportă pluginul (versiunea 1.0.7).'
+						: 'WARNING: js/app.js did not start (no "Boot JS executed"). Fully restart Eagle and reimport the plugin (version 1.0.7).';
+					list.prepend(warn);
+				}
+			}, 2500);
+		})();
+	</script>
+	<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Local tooling / personal settings — not part of the plugin
+.claude/
+
+# OS noise
+Thumbs.db
+Desktop.ini
