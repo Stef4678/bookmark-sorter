@@ -1,6 +1,6 @@
 # Bookmark Sorter for YouTube
 
-**English** · [Română](https://github.com/Stef4678/youtube-bookmark-sorter/blob/main/README.ro.md)
+**English** · [Română](https://github.com/Stef4678/bookmark-sorter/blob/main/README.ro.md)
 
 An **Eagle** ([eagle.cool](https://eagle.cool)) plugin that scans the items
 saved in your library (video clips / URL bookmarks) from YouTube and
@@ -230,4 +230,4 @@ Not affiliated with or endorsed by YouTube or Google LLC. YouTube is a trademark
 
 ## License
 
-[MIT](https://github.com/Stef4678/youtube-bookmark-sorter/blob/main/LICENSE) Copyright (c) 2026 Kerekes Stefan
+[MIT](https://github.com/Stef4678/bookmark-sorter/blob/main/LICENSE) Copyright (c) 2026 Kerekes Stefan

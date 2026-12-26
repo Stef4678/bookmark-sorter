@@ -1,6 +1,6 @@
 # Bookmark Sorter for YouTube
 
-[English](https://github.com/Stef4678/youtube-bookmark-sorter/blob/main/README.md) · **Română**
+[English](https://github.com/Stef4678/bookmark-sorter/blob/main/README.md) · **Română**
 
 Plugin pentru **Eagle** ([eagle.cool](https://eagle.cool)) care scanează
 elementele salvate în bibliotecă (clipuri video / bookmark-uri URL) de pe
@@ -224,4 +224,4 @@ Nu este afiliat și nu este aprobat de YouTube sau Google LLC. YouTube este o ma
 
 ## Licență
 
-[MIT](https://github.com/Stef4678/youtube-bookmark-sorter/blob/main/LICENSE) Copyright (c) 2026 Kerekes Stefan
+[MIT](https://github.com/Stef4678/bookmark-sorter/blob/main/LICENSE) Copyright (c) 2026 Kerekes Stefan
