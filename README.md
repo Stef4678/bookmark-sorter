@@ -226,4 +226,4 @@ python tools/generate_logo.py
 
 ## License
 
-[MIT](https://github.com/Stef4678/youtube-bookmark-sorter/blob/main/LICENSE) © 2026 Kerekes Stefan
+[MIT](https://github.com/Stef4678/youtube-bookmark-sorter/blob/main/LICENSE) Copyright (c) 2026 Kerekes Stefan
