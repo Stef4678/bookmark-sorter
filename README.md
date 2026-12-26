@@ -1,6 +1,6 @@
 # Bookmark Sorter for YouTube
 
-[Română](README.ro.md) · **English**
+**English** · [Română](https://github.com/Stef4678/youtube-bookmark-sorter/blob/main/README.ro.md)
 
 An **Eagle** ([eagle.cool](https://eagle.cool)) plugin that scans the items
 saved in your library (video clips / URL bookmarks) from YouTube and
