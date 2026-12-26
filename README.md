@@ -216,4 +216,4 @@ python tools/generate_logo.py
 
 ## Licență
 
-[MIT](https://github.com/Stef4678/knowledge-brain/blob/main/LICENSE) © 2026 Kerekes Stefan
+[MIT](https://github.com/Stef4678/youtube-bookmark-sorter/blob/main/LICENSE) © 2026 Kerekes Stefan
