@@ -119,7 +119,7 @@ repornire completă. În ambele cazuri:
 2. **Reimportă folderul** (`Developer → Import Local Plugin...` →
    `Eagle-item-categorizer`). Dacă există o versiune veche instalată,
    scoate-o mai întâi (Remove) și importă din nou — verifică să arate
-   versiunea **1.0.8**. (Manifestul urmează schema oficială curentă:
+   versiunea **1.0.9**. (Manifestul urmează schema oficială curentă:
    `"platform": "all"`, `"arch": "all"`, fereastra declarată în `"main"` —
    vezi https://developer.eagle.cool/plugin-api/tutorial/manifest)
 3. Dacă jurnalul se oprește înainte de `Plugin pornit...`, deschide

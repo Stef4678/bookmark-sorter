@@ -119,7 +119,7 @@ restart. In both cases:
    Eagle keeps background processes that can hold the old plugin in memory.
 2. **Reimport the folder** (`Developer → Import Local Plugin...` →
    `Eagle-item-categorizer`). If an old version is installed, remove it
-   first (Remove) and import again — verify it shows version **1.0.8**.
+   first (Remove) and import again — verify it shows version **1.0.9**.
    (The manifest follows the current official schema: `"platform": "all"`,
    `"arch": "all"`, the window declared in `"main"` — see
    https://developer.eagle.cool/plugin-api/tutorial/manifest)
