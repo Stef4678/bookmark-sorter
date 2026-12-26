@@ -21,6 +21,10 @@ Numele canalului este obținut gratuit, **fără API key**, din endpoint-ul
 public YouTube oEmbed (`author_name`). Opțional, pluginul adaugă și numele
 canalului ca **tag** pe element.
 
+## Capturi de ecran
+
+![Fereastra pluginului — buton de sortare, selector de limbă și comutatoare](screenshots/screenshot1.png)
+
 ## Structura pluginului
 
 ```

@@ -24,6 +24,10 @@ the channel name as a **tag** on the item.
 The interface is available in **English (default)** and **Romanian** —
 pick the language in Settings; the choice persists between sessions.
 
+## Screenshots
+
+![Plugin window — sort button, language selector and toggles](screenshots/screenshot1.png)
+
 ## Plugin structure
 
 ```
