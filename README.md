@@ -224,6 +224,10 @@ python tools/generate_logo.py
 - Documentation: this English file (`README.md`) and the Romanian
   `README.ro.md` are kept in sync.
 
+## Trademark note
+
+Not affiliated with or endorsed by YouTube or Google LLC. YouTube is a trademark of Google LLC.
+
 ## License
 
 [MIT](https://github.com/Stef4678/youtube-bookmark-sorter/blob/main/LICENSE) Copyright (c) 2026 Kerekes Stefan

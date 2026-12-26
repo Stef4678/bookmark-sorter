@@ -328,3 +328,11 @@ h1 {
 	font-size: 11.5px;
 	color: var(--success);
 }
+
+
+.disclaimer {
+	margin: 10px 0 0;
+	font-size: 10px;
+	line-height: 1.4;
+	color: var(--muted);
+}

@@ -218,6 +218,10 @@ python tools/generate_logo.py
   `main.url` din manifest) și folosește variabilele de temă Eagle
   (`--color-*`) cu fallback-uri neutre pentru dark/light.
 
+## Notă marcă comercială
+
+Nu este afiliat și nu este aprobat de YouTube sau Google LLC. YouTube este o marcă comercială a Google LLC.
+
 ## Licență
 
 [MIT](https://github.com/Stef4678/youtube-bookmark-sorter/blob/main/LICENSE) Copyright (c) 2026 Kerekes Stefan

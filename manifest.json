@@ -31,5 +31,6 @@
         "followCursor": false,
         "multiple": false,
         "runAfterInstall": false
-    }
+    },
+    "description": "Sorts saved YouTube bookmarks into Eagle folders grouped by channel name (no API key). Not affiliated with or endorsed by YouTube or Google LLC."
 }
